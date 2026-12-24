@@ -1,6 +1,6 @@
 import { createBrowserRouter, Navigate, RouterProvider, useParams } from 'react-router-dom'
 import Dashboard from './dashboard/Dashboard'
-import MainGrid from './dashboard/components/MainGrid'
+// import MainGrid from './dashboard/components/MainGrid'
 import {
   MouldingReportCreatePage,
   MouldingReportListPage,
