@@ -1,0 +1,41 @@
+import { Card } from '@/components/mui'
+import { CardContent } from '@/components/mui'
+import { Button } from '@/components/mui'
+import { Typography } from '@/components/mui'
+import { ChevronRightRounded as ChevronRightRoundedIcon } from '@/components/mui'
+import { InsightsRounded as InsightsRoundedIcon } from '@/components/mui'
+import { useMediaQuery } from '@/components/mui'
+import { useTheme } from '@/components/mui'
+
+export default function HighlightedCard() {
+  const theme = useTheme();
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'));
+
+  return (
+    <Card sx={{ height: '100%' }}>
+      <CardContent>
+        <InsightsRoundedIcon />
+        <Typography
+          component="h2"
+          variant="subtitle2"
+          gutterBottom
+          sx={{ fontWeight: '600' }}
+        >
+          Explore your data
+        </Typography>
+        <Typography sx={{ color: 'text.secondary', mb: '8px' }}>
+          Uncover performance and visitor insights with our data wizardry.
+        </Typography>
+        <Button
+          variant="contained"
+          size="small"
+          color="primary"
+          endIcon={<ChevronRightRoundedIcon />}
+          fullWidth={isSmallScreen}
+        >
+          Get insights
+        </Button>
+      </CardContent>
+    </Card>
+  );
+}

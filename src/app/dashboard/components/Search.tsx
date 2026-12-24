@@ -1,0 +1,25 @@
+import { FormControl } from '@/components/mui'
+import { InputAdornment } from '@/components/mui'
+import { OutlinedInput } from '@/components/mui'
+import { SearchRounded as SearchRoundedIcon } from '@/components/mui'
+
+export default function Search() {
+  return (
+    <FormControl sx={{ width: { xs: '100%', md: '25ch' } }} variant="outlined">
+      <OutlinedInput
+        size="small"
+        id="search"
+        placeholder="Search…"
+        sx={{ flexGrow: 1 }}
+        startAdornment={
+          <InputAdornment position="start" sx={{ color: 'text.primary' }}>
+            <SearchRoundedIcon fontSize="small" />
+          </InputAdornment>
+        }
+        inputProps={{
+          'aria-label': 'search',
+        }}
+      />
+    </FormControl>
+  );
+}
