@@ -10,6 +10,9 @@ function resolveApiBaseUrl(): string {
   if (proxyServerUrl.length > 0 && proxyPrefix.length > 0) {
     return `${proxyServerUrl}/${proxyPrefix}`
   }
+  if (proxyPrefix.length > 0) {
+    return `/${proxyPrefix}`
+  }
   return optionalEnv(import.meta.env.VITE_API_BASE_URL).replace(/\/$/, '') || '/api'
 }
 
