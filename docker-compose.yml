@@ -1,0 +1,18 @@
+services:
+  dummy-ui:
+    build:
+      context: .
+      args:
+        # Sent to the ARG lines while building
+        VITE_PROXY_SERVER_PREFIX: ${VITE_PROXY_SERVER_PREFIX:-api}
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL}
+        PORT: ${PORT:-80}
+    container_name: dummy-ui
+    ports:
+      # your computer : inside the container
+      - "${HOST_PORT:-80}:${PORT:-80}"
+    environment:
+      # Given to the running app
+      - PORT=${PORT:-80}
+      - VITE_PROXY_SERVER_PREFIX=${VITE_PROXY_SERVER_PREFIX:-api}
+      - VITE_API_BASE_URL=${VITE_API_BASE_URL}

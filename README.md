@@ -26,4 +26,4 @@ docker compose up --build
 
 UI: `http://localhost:3000`
 
-The container proxies `/api` to `http://host.docker.internal:8080`. Start dummy first.
+The container proxies `/api` to `VITE_API_BASE_URL`. Start dummy first.
