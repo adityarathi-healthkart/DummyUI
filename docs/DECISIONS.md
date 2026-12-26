@@ -29,6 +29,7 @@ Append new records at the end. Use slug ids: `ADR-{kebab-topic}`. Do not renumbe
 | [ADR-express-prod-server](#adr-express-prod-server) | Serve production with Express and property files | Accepted |
 | [ADR-vite-env-api-urls](#adr-vite-env-api-urls) | Use RetailPos proxy and API URL keys | Accepted |
 | [ADR-axios-api-service](#adr-axios-api-service) | Call dummy APIs with axios and a slim ApiService | Accepted |
+| [ADR-vite-pwa](#adr-vite-pwa) | Install dummy-ui as a PWA with vite-plugin-pwa | Accepted |
 
 ## ADR-feature-folders
 
@@ -163,3 +164,9 @@ Use the RetailPos keys `VITE_PROXY_SERVER_URL`, `VITE_PROXY_SERVER_PREFIX`, and 
 **Status:** Accepted
 
 dummy-ui calls dummy through axios, matching RetailPosUI. Keep the axios instance in `src/api/axios.ts` with `baseURL` resolved from `VITE_PROXY_SERVER_URL`, `VITE_PROXY_SERVER_PREFIX`, and `VITE_API_BASE_URL`. `ApiService` exposes only `get`, `post`, `put`, `delete`, and `downloadBlob`. Unwrap dummy `ApiResponse` in `src/api/client.ts`. Do not add RetailPos auth, warehouse, or idempotency interceptors until the user asks.
+
+## ADR-vite-pwa
+
+**Status:** Accepted
+
+Make dummy-ui installable with `vite-plugin-pwa` and `registerType: 'autoUpdate'`. The plugin creates the manifest and service worker. Enable `devOptions.enabled` so local `npm run dev` also serves them. Keep `public/icon-192.png` and `public/icon-512.png`. Capture `beforeinstallprompt` before React mounts. Show `InstallButton` from `App.tsx` when that event is available. Do not add a hand-written `manifest.json` or `sw.js`.

@@ -133,12 +133,12 @@ export default function MouldingReportViewPage() {
                 {MOULDING_QTY_ROWS.map((row) => (
                   <TableRow key={row.key}>
                     <TableCell>{row.label}</TableCell>
-                    {entry[row.key].map((value, index) => (
+                    {(entry[row.key] ?? []).map((value, index) => (
                       <TableCell key={`${entry.id}-${row.key}-${MOULDING_SLOT_KEYS[index]}`}>
                         {value}
                       </TableCell>
                     ))}
-                    <TableCell>{qtyTotal(entry[row.key])}</TableCell>
+                    <TableCell>{qtyTotal(entry[row.key] ?? [])}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -168,6 +168,35 @@ export default function MouldingReportViewPage() {
           </Box>
         </Paper>
       ))}
+
+      <Paper className="w-full self-stretch p-4">
+        <Typography variant="h5" className="mb-3">
+          Final Total
+        </Typography>
+        <TableContainer className="w-full overflow-x-auto">
+          <Table size="small">
+            <TableHead>
+              <TableRow>
+                {MOULDING_QTY_ROWS.map((row) => (
+                  <TableCell key={row.key}>{row.label}</TableCell>
+                ))}
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              <TableRow>
+                {MOULDING_QTY_ROWS.map((row) => (
+                  <TableCell key={row.key}>
+                    {(report.entries ?? []).reduce(
+                      (sum, entry) => sum + qtyTotal(entry[row.key] ?? []),
+                      0,
+                    )}
+                  </TableCell>
+                ))}
+              </TableRow>
+            </TableBody>
+          </Table>
+        </TableContainer>
+      </Paper>
     </Box>
   )
 }

@@ -26,16 +26,16 @@ export default function SideMenu() {
       >
         <Avatar
           sizes="small"
-          alt="Aditya Rathi"
-          src="/static/images/avatar/7.jpg"
+          alt="Dummy"
+          src="/static/images/avatar/dummy_profile.jpg"
           className="h-9 w-9"
         />
         <OptionsMenu>
           <Typography variant="body2" className="font-medium leading-4">
-            Aditya Rathi
+            Dummy
           </Typography>
           <Typography variant="caption" color="text.secondary">
-            aditya@rathi.com
+            dummy@gmail.com
           </Typography>
         </OptionsMenu>
       </Stack>

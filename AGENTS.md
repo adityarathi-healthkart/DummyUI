@@ -80,6 +80,7 @@ React UI for a moulding organisation: departments, workers, machines, moulding t
 - Keep ISO date and timestamp values in state and send ISO to the API. Format dates only through `src/lib/formatDate.ts`. Date-only values display as `Dec 18, 2026` and must not shift. Timestamps display in Asia/Kolkata as `Dec 18, 2026 5:53 PM`.
 - Vite path aliases: `@` → `src`, `@shared` → `shared`, `@assets` → `attached_assets`. Keep the same mappings in `tsconfig.app.json`. Use `@/` in source imports, for example `@/components/mui`, `@/lib`, `@/api`, and `@/features/moulding`.
 - Production uses Express like RetailPosUI: `server/` serves `dist`, proxies `VITE_PROXY_SERVER_PREFIX` to `VITE_API_BASE_URL`, and reads those keys from `.env.production` / `.env.development`. Do not use nginx for the dummy-ui proxy. Docker uses `Dockerfile` and `docker-compose.yml`.
+- Keep dummy-ui installable as a PWA with `vite-plugin-pwa`. The plugin writes the manifest and service worker. Do not add a hand-written `manifest.json` or `sw.js`. Keep `icon-192.png` and `icon-512.png` in `public/`. Enable `devOptions.enabled` so `npm run dev` also serves the manifest and service worker. Capture `beforeinstallprompt` in `src/lib/pwaInstall.ts` before React mounts. Show `InstallButton` from `src/components/InstallButton.tsx` in `App.tsx`.
 - UI and backend: do not test changes yourself until the user says to. Do not compile after changes; the user will check. Do not add test cases until the user says to. Use the dummy agentic comparison loop only when the prompt mentions it.
 
 ## Target layout

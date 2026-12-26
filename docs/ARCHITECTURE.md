@@ -24,6 +24,7 @@ The backend is the source of truth for data and access. The UI does not grant pe
 - Env: `.env.example` lists `VITE_PROXY_SERVER_URL`, `VITE_PROXY_SERVER_PREFIX`, and `VITE_API_BASE_URL`. `.env.development` / `.env.production` hold public defaults.
 - API proxy: Express reads those files and proxies `/{VITE_PROXY_SERVER_PREFIX}` to `VITE_API_BASE_URL`. Vite does not proxy `/api`.
 - Production serve: Express `npm start` serves `dist` with React Router fallback
+- PWA: `vite-plugin-pwa` generates the manifest and service worker, including during `npm run dev` (`devOptions.enabled`). Icons live in `public/`. `src/lib/pwaInstall.ts` captures `beforeinstallprompt` before React mounts. `InstallButton` is shown from `App.tsx` when that event is available.
 
 ## Folder roles
 
